@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по уроку "HTML и JavaScript"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест по уроку "Создание интерактивных веб-страниц при помощи HTML и JavaScript"</h1>
+    
+    <form id="quizForm">
+        <!-- Вопрос 1 -->
+        <div class="question">
+            <p>1. Для чего предназначен язык JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> Для стилизации веб-страниц</label>
+                <label><input type="radio" name="q1" value="b"> Для придания интерактивности веб-страницам</label>
+                <label><input type="radio" name="q1" value="c"> Для описания структуры веб-страниц</label>
+                <label><input type="radio" name="q1" value="d"> Для работы с базами данных</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 2 -->
+        <div class="question">
+            <p>2. Что необходимо использовать в JavaScript для выполнения различных действий в зависимости от условий?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> Циклы</label>
+                <label><input type="radio" name="q2" value="b"> Функции</label>
+                <label><input type="radio" name="q2" value="c"> Операторы ветвления if, else</label>
+                <label><input type="radio" name="q2" value="d"> Массивы</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 3 -->
+        <div class="question">
+            <p>3. Что представляют собой массивы в JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> Высокоуровневые спископодобные объекты</label>
+                <label><input type="radio" name="q3" value="b"> Простые переменные</label>
+                <label><input type="radio" name="q3" value="c"> Функции для работы с данными</label>
+                <label><input type="radio" name="q3" value="d"> Элементы HTML-страницы</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 4 -->
+        <div class="question">
+            <p>4. Как происходит индексация элементов массивов в JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> С единицы</label>
+                <label><input type="radio" name="q4" value="b"> С нуля</label>
+                <label><input type="radio" name="q4" value="c"> С произвольного числа</label>
+                <label><input type="radio" name="q4" value="d"> С отрицательных чисел</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 5 -->
+        <div class="question">
+            <p>5. О каких видах циклов в JavaScript вы знаете?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> For, while, do...while</label>
+                <label><input type="radio" name="q5" value="b"> For, if, else</label>
+                <label><input type="radio" name="q5" value="c"> Loop, cycle, repeat</label>
+                <label><input type="radio" name="q5" value="d"> While, until, foreach</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 6 -->
+        <div class="question">
+            <p>6. Стоит ли использовать бесконечные циклы?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> Да, они очень полезны</label>
+                <label><input type="radio" name="q6" value="b"> Нет, использовать бесконечные циклы не рекомендуется</label>
+                <label><input type="radio" name="q6" value="c"> Только в особых случаях</label>
+                <label><input type="radio" name="q6" value="d"> Да, но только в функциях</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 7 -->
+        <div class="question">
+            <p>7. Что такое функция в языке JavaScript?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> Переменная для хранения данных</label>
+                <label><input type="radio" name="q7" value="b"> Специальный тип объектов, позволяющий формализовать логику поведения и обработки данных</label>
+                <label><input type="radio" name="q7" value="c"> Элемент HTML-страницы</label>
+                <label><input type="radio" name="q7" value="d"> Цикл для повторения действий</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 8 -->
+        <div class="question">
+            <p>8. Какие части включает в себя объявление функции?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> Ключевое слово function, имя функции, список параметров, тело функции</label>
+                <label><input type="radio" name="q8" value="b"> Имя функции и тело функции</label>
+                <label><input type="radio" name="q8" value="c"> Ключевое слово function и тело функции</label>
+                <label><input type="radio" name="q8" value="d"> Список параметров и тело функции</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 9 -->
+        <div class="question">
+            <p>9. Что такое HTML?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> Язык программирования для создания веб-страниц</label>
+                <label><input type="radio" name="q9" value="b"> Язык для гипертекстовой разметки документов, размещенных в сети</label>
+                <label><input type="radio" name="q9" value="c"> База данных для хранения веб-страниц</label>
+                <label><input type="radio" name="q9" value="d"> Программа для просмотра веб-страниц</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 10 -->
+        <div class="question">
+            <p>10. Как называют элементы, окруженные &lt; и &gt; в HTML?</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> Тэги</label>
+                <label><input type="radio" name="q10" value="b"> Функции</label>
+                <label><input type="radio" name="q10" value="c"> Переменные</label>
+                <label><input type="radio" name="q10" value="d"> Свойства</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 11 -->
+        <div class="question">
+            <p>11. За что отвечают теги?</p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a"> За выполнение JavaScript кода</label>
+                <label><input type="radio" name="q11" value="b"> За стилизацию веб-страниц</label>
+                <label><input type="radio" name="q11" value="c"> За разметку документа и вывод элементов документа на экран браузера</label>
+                <label><input type="radio" name="q11" value="d"> За хранение данных</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 12 -->
+        <div class="question">
+            <p>12. Какие теги вам известны?</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a"> &lt;h2&gt;, &lt;button&gt;, &lt;p&gt;, &lt;html&gt;, &lt;head&gt;, &lt;body&gt;</label>
+                <label><input type="radio" name="q12" value="b"> &lt;script&gt;, &lt;style&gt;, &lt;link&gt;</label>
+                <label><input type="radio" name="q12" value="c"> &lt;div&gt;, &lt;span&gt;, &lt;section&gt;</label>
+                <label><input type="radio" name="q12" value="d"> &lt;img&gt;, &lt;a&gt;, &lt;input&gt;</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 13 -->
+        <div class="question">
+            <p>13. Для чего необходим обработчик события onclick элемента button?</p>
+            <div class="options">
+                <label><input type="radio" name="q13" value="a"> Для изменения стиля кнопки</label>
+                <label><input type="radio" name="q13" value="b"> Для обработки нажатия на кнопку</label>
+                <label><input type="radio" name="q13" value="c"> Для создания новой кнопки</label>
+                <label><input type="radio" name="q13" value="d"> Для скрытия кнопки</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 14 -->
+        <div class="question">
+            <p>14. Как обратиться к используемому HTML документу в JavaScript коде?</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="a"> При помощи ключевого слова document</label>
+                <label><input type="radio" name="q14" value="b"> При помощи ключевого слова window</label>
+                <label><input type="radio" name="q14" value="c"> При помощи ключевого слова html</label>
+                <label><input type="radio" name="q14" value="d"> При помощи ключевого слова page</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 15 -->
+        <div class="question">
+            <p>15. Для чего нужна функция getElementById?</p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="a"> Для создания нового элемента</label>
+                <label><input type="radio" name="q15" value="b"> Для удаления элемента</label>
+                <label><input type="radio" name="q15" value="c"> Для поиска элемента HTML документа по его id</label>
+                <label><input type="radio" name="q15" value="d"> Для изменения стиля элемента</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 16 -->
+        <div class="question">
+            <p>16. Что делает свойство innerHTML?</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a"> Изменяет идентификатор элемента</label>
+                <label><input type="radio" name="q16" value="b"> Устанавливает или получает HTML-содержимое элемента</label>
+                <label><input type="radio" name="q16" value="c"> Изменяет стиль элемента</label>
+                <label><input type="radio" name="q16" value="d"> Скрывает элемент</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 17 -->
+        <div class="question">
+            <p>17. Какой тег используется для создания кнопки в HTML?</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="a"> &lt;input&gt;</label>
+                <label><input type="radio" name="q17" value="b"> &lt;button&gt;</label>
+                <label><input type="radio" name="q17" value="c"> &lt;click&gt;</label>
+                <label><input type="radio" name="q17" value="d"> &lt;btn&gt;</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 18 -->
+        <div class="question">
+            <p>18. Какой тег используется для создания заголовка второго уровня?</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a"> &lt;h1&gt;</label>
+                <label><input type="radio" name="q18" value="b"> &lt;h2&gt;</label>
+                <label><input type="radio" name="q18" value="c"> &lt;header&gt;</label>
+                <label><input type="radio" name="q18" value="d"> &lt;title&gt;</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 19 -->
+        <div class="question">
+            <p>19. Какой тег используется для создания параграфа текста?</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="a"> &lt;text&gt;</label>
+                <label><input type="radio" name="q19" value="b"> &lt;paragraph&gt;</label>
+                <label><input type="radio" name="q19" value="c"> &lt;p&gt;</label>
+                <label><input type="radio" name="q19" value="d"> &lt;para&gt;</label>
+            </div>
+        </div>
+        
+        <!-- Вопрос 20 -->
+        <div class="question">
+            <p>20. Как подключить внешний JavaScript файл к HTML документу?</p>
+            <div class="options">
+                <label><input type="radio" name="q20" value="a"> С помощью тега &lt;script src="filename.js"&gt;&lt;/script&gt;</label>
+                <label><input type="radio" name="q20" value="b"> С помощью тега &lt;js src="filename.js"&gt;&lt;/js&gt;</label>
+                <label><input type="radio" name="q20" value="c"> С помощью тега &lt;link rel="javascript" href="filename.js"&gt;</label>
+                <label><input type="radio" name="q20" value="d"> С помощью тега &lt;import script="filename.js"&gt;</label>
+            </div>
+        </div>
+        
+        <button type="button" id="submitBtn">Проверить ответы</button>
+    </form>
+    
+    <div id="result" class="result"></div>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            // Правильные ответы
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'c',
+                q3: 'a',
+                q4: 'b',
+                q5: 'a',
+                q6: 'b',
+                q7: 'b',
+                q8: 'a',
+                q9: 'b',
+                q10: 'a',
+                q11: 'c',
+                q12: 'a',
+                q13: 'b',
+                q14: 'a',
+                q15: 'c',
+                q16: 'b',
+                q17: 'b',
+                q18: 'b',
+                q19: 'c',
+                q20: 'a'
+            };
+            
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            let resultHTML = '';
+            
+            // Проверка ответов
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                        resultHTML += `<p class="correct">Вопрос ${i}: Правильно!</p>`;
+                    } else {
+                        resultHTML += `<p class="incorrect">Вопрос ${i}: Неправильно. Правильный ответ: ${getCorrectAnswerText(questionName, correctAnswers[questionName])}</p>`;
+                    }
+                } else {
+                    resultHTML += `<p class="incorrect">Вопрос ${i}: Не отвечен. Правильный ответ: ${getCorrectAnswerText(questionName, correctAnswers[questionName])}</p>`;
+                }
+            }
+            
+            // Отображение результата
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<h2>Результат: ${score} из ${totalQuestions}</h2>` + resultHTML;
+            resultDiv.style.display = 'block';
+            
+            // Прокрутка к результату
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        function getCorrectAnswerText(question, answer) {
+            // Функция для получения текста правильного ответа
+            const answerTexts = {
+                q1: {b: 'Для придания интерактивности веб-страницам'},
+                q2: {c: 'Операторы ветвления if, else'},
+                q3: {a: 'Высокоуровневые спископодобные объекты'},
+                q4: {b: 'С нуля'},
+                q5: {a: 'For, while, do...while'},
+                q6: {b: 'Нет, использовать бесконечные циклы не рекомендуется'},
+                q7: {b: 'Специальный тип объектов, позволяющий формализовать логику поведения и обработки данных'},
+                q8: {a: 'Ключевое слово function, имя функции, список параметров, тело функции'},
+                q9: {b: 'Язык для гипертекстовой разметки документов, размещенных в сети'},
+                q10: {a: 'Тэги'},
+                q11: {c: 'За разметку документа и вывод элементов документа на экран браузера'},
+                q12: {a: '&lt;h2&gt;, &lt;button&gt;, &lt;p&gt;, &lt;html&gt;, &lt;head&gt;, &lt;body&gt;'},
+                q13: {b: 'Для обработки нажатия на кнопку'},
+                q14: {a: 'При помощи ключевого слова document'},
+                q15: {c: 'Для поиска элемента HTML документа по его id'},
+                q16: {b: 'Устанавливает или получает HTML-содержимое элемента'},
+                q17: {b: '&lt;button&gt;'},
+                q18: {b: '&lt;h2&gt;'},
+                q19: {c: '&lt;p&gt;'},
+                q20: {a: 'С помощью тега &lt;script src="filename.js"&gt;&lt;/script&gt;'}
+            };
+            
+            return answerTexts[question][answer];
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тест по JavaScript. Урок 1</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 25px;
+    }
+    .question {
+      background: white;
+      padding: 18px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .question p {
+      margin: 0 0 10px 0;
+      font-weight: bold;
+      color: #34495e;
+    }
+    select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+    .correct {
+      background-color: #d4edda !important;
+      border-color: #28a745 !important;
+    }
+    .incorrect {
+      background-color: #f8d7da !important;
+      border-color: #dc3545 !important;
+    }
+    button {
+      display: block;
+      margin: 25px auto;
+      padding: 12px 24px;
+      font-size: 18px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    #result {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Тест по JavaScript. Урок 1</h1>
+
+<div id="quiz"></div>
+
+<button onclick="checkAnswers()">Проверить ответы</button>
+<div id="result"></div>
+
+<script>
+  const questions = [
+    {
+      text: "Для чего используется команда console.log()?",
+      options: [
+        "Для ввода данных от пользователя",
+        "Для вывода данных в консоль браузера",
+        "Для создания всплывающего окна",
+        "Для объявления переменной"
+      ],
+      correct: 1
+    },
+    {
+      text: "Какое ключевое слово используется для объявления изменяемой переменной?",
+      options: ["var", "const", "let", "define"],
+      correct: 2
+    },
+    {
+      text: "Какое ключевое слово используется для объявления неизменяемой переменной (константы)?",
+      options: ["final", "static", "const", "immutable"],
+      correct: 2
+    },
+    {
+      text: "Что произойдёт, если попытаться изменить значение переменной, объявленной через const?",
+      options: [
+        "Значение изменится без ошибок",
+        "Будет выведено предупреждение",
+        "Произойдёт ошибка",
+        "Программа завершится"
+      ],
+      correct: 2
+    },
+    {
+      text: "Какой оператор используется для строгого сравнения (значение и тип)?",
+      options: ["==", "===", "!=", "!=="],
+      correct: 1
+    },
+    {
+      text: "Какой оператор проверяет, что значение больше или равно другому?",
+      options: [">", "<=", ">=", "=="],
+      correct: 2
+    },
+    {
+      text: "Что выведет этот код: console.log(10 > 5);",
+      options: ["true", "false", "10", "ошибка"],
+      correct: 0
+    },
+    {
+      text: "Какой блок выполняется, если условие в if ложно?",
+      options: ["then", "else", "finally", "catch"],
+      correct: 1
+    },
+    {
+      text: "Сколько раз выполнится цикл: let i = 0; while (i < 3) { console.log(i); i++; }",
+      options: ["2", "3", "4", "бесконечно"],
+      correct: 1
+    },
+    {
+      text: "Что делает оператор % в JavaScript?",
+      options: [
+        "Делит нацело",
+        "Возведение в степень",
+        "Остаток от деления",
+        "Процент от числа"
+      ],
+      correct: 2
+    },
+    {
+      text: "Как проверить, что число чётное?",
+      options: [
+        "if (n % 2 == 1)",
+        "if (n / 2 == 0)",
+        "if (n % 2 === 0)",
+        "if (n even)"
+      ],
+      correct: 2
+    },
+    {
+      text: "Что выведет код: let x = 5; if (x > 3) { console.log('Да'); } else { console.log('Нет'); }",
+      options: ["Нет", "Да", "5", "ошибка"],
+      correct: 1
+    },
+    {
+      text: "Как правильно объявить переменную с именем 'age' и значением 15?",
+      options: [
+        "var age = 15;",
+        "let age = 15;",
+        "const age = 15;",
+        "Все варианты верны"
+      ],
+      correct: 3
+    },
+    {
+      text: "Какой цикл используется в уроке 1 для повторения действий?",
+      options: ["for", "while", "do-while", "repeat"],
+      correct: 1
+    },
+    {
+      text: "Что произойдёт, если забыть увеличить счётчик в цикле while?",
+      options: [
+        "Цикл выполнится один раз",
+        "Цикл не запустится",
+        "Цикл станет бесконечным",
+        "Будет ошибка синтаксиса"
+      ],
+      correct: 2
+    },
+    {
+      text: "Какой результат у выражения: 7 % 3?",
+      options: ["1", "2", "3", "0"],
+      correct: 1
+    },
+    {
+      text: "Какой оператор используется для 'не равно'?",
+      options: ["<>", "!=", "!==", "both B and C"],
+      correct: 3
+    },
+    {
+      text: "Что выведет код: console.log('Привет', 123);",
+      options: [
+        "Привет123",
+        "Привет 123",
+        "['Привет', 123]",
+        "В консоли появятся оба значения через пробел"
+      ],
+      correct: 3
+    },
+    {
+      text: "Какой из примеров правильно использует if-else для трёх условий?",
+      options: [
+        "if ... else if ... else",
+        "if ... else ... else",
+        "if ... then ... else",
+        "if ... elif ... else"
+      ],
+      correct: 0
+    },
+    {
+      text: "Какой сайт рекомендуется в уроке для написания и тестирования JavaScript-кода?",
+      options: [
+        "codepen.io",
+        "jsfiddle.net",
+        "replit.com",
+        "vscode.dev"
+      ],
+      correct: 1
+    }
+  ];
+
+  const quizContainer = document.getElementById('quiz');
+  questions.forEach((q, index) => {
+    const div = document.createElement('div');
+    div.className = 'question';
+    let optionsHtml = '<select id="q' + index + '"><option value="-1">Выберите ответ</option>';
+    q.options.forEach((opt, i) => {
+      optionsHtml += `<option value="${i}">${opt}</option>`;
+    });
+    optionsHtml += '</select>';
+    div.innerHTML = `<p>${index + 1}. ${q.text}</p>${optionsHtml}`;
+    quizContainer.appendChild(div);
+  });
+
+  function checkAnswers() {
+    let correctCount = 0;
+    questions.forEach((q, index) => {
+      const select = document.getElementById('q' + index);
+      const selected = parseInt(select.value);
+      if (selected === q.correct) {
+        select.classList.add('correct');
+        correctCount++;
+      } else {
+        select.classList.add('incorrect');
+      }
+      select.disabled = true;
+    });
+    document.getElementById('result').innerText = 
+      `Ваш результат: ${correctCount} из ${questions.length}`;
+  }
+</script>
+
+</body>
+</html>

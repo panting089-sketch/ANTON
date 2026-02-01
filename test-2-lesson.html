@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по JavaScript</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+            overflow: hidden;
+            max-height: 500px;
+        }
+
+        .question.hiding {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-bottom: 0;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .question h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .answer-select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .answer-select:hover {
+            background: white;
+            transform: scale(1.02);
+        }
+
+        .correct {
+            background: rgba(46, 204, 113, 0.3);
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
+            animation: correctGlow 1.5s ease;
+        }
+
+        .incorrect {
+            background: rgba(231, 76, 60, 0.3);
+            box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
+            animation: incorrectGlow 1.5s ease;
+        }
+
+        .results {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .results.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .results h2 {
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .restart-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #3498db;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes correctGlow {
+            0% {
+                box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(46, 204, 113, 0.8);
+            }
+            100% {
+                box-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
+            }
+        }
+
+        @keyframes incorrectGlow {
+            0% {
+                box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(231, 76, 60, 0.8);
+            }
+            100% {
+                box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
+            }
+        }
+
+        .progress {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #3498db;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .completion-message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+
+        .completion-message.show {
+            display: block;
+            animation: fadeIn 0.5s forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Тест по JavaScript</h1>
+        
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div id="questionsContainer"></div>
+        
+        <div class="completion-message" id="completionMessage">
+            <h3>Все вопросы пройдены!</h3>
+            <p>Проверьте результаты ниже</p>
+        </div>
+        
+        <div class="results" id="results">
+            <h2>Результаты теста</h2>
+            <div class="score" id="score">0/8</div>
+            <p id="resultMessage"></p>
+            <button class="restart-btn" id="restartBtn">Пройти тест снова</button>
+        </div>
+    </div>
+
+    <script>
+        // Данные теста
+        const testData = [
+            {
+                question: "1. Для чего предназначен язык JavaScript?",
+                correctAnswer: "JavaScript – изначально встраиваемый язык для программного доступа к объектам приложений, используется в основном в веб-браузерах в качестве языка сценариев для придания интерактивности веб-страницам. На текущий момент может быть также использован как язык общего назначения",
+                incorrectAnswers: [
+                    "Для создания серверных приложений исключительно",
+                    "Только для стилизации веб-страниц",
+                    "Для работы с базами данных напрямую"
+                ]
+            },
+            {
+                question: "2. Что необходимо использовать в JavaScript для выполнения различных действий в зависимости от условий?",
+                correctAnswer: "операторы ветвления if, else",
+                incorrectAnswers: [
+                    "циклы for и while",
+                    "функции обратного вызова",
+                    "методы массивов"
+                ]
+            },
+            {
+                question: "3. Что представляют собой массивы в JavaScript?",
+                correctAnswer: "высокоуровневые спископодобные объекты",
+                incorrectAnswers: [
+                    "простые переменные для хранения одного значения",
+                    "специальные функции для обработки данных",
+                    "объекты для работы с DOM"
+                ]
+            },
+            {
+                question: "4. Как происходит индексация элементов массивов в JavaScript?",
+                correctAnswer: "с нуля",
+                incorrectAnswers: [
+                    "с единицы",
+                    "с произвольного значения",
+                    "индексация не поддерживается"
+                ]
+            },
+            {
+                question: "5. О каких видах циклов в JavaScript вы знаете?",
+                correctAnswer: "For, while, do…while",
+                incorrectAnswers: [
+                    "Только for и while",
+                    "loop, repeat, iterate",
+                    "foreach, map, filter"
+                ]
+            },
+            {
+                question: "6. Стоит ли использовать бесконечные циклы?",
+                correctAnswer: "нет, использовать бесконечные циклы не рекомендуется",
+                incorrectAnswers: [
+                    "да, это хорошая практика",
+                    "только в серверных приложениях",
+                    "только в асинхронном коде"
+                ]
+            },
+            {
+                question: "7. Что такое функция в языке JavaScript?",
+                correctAnswer: "функции представляют собой специальный тип объектов, позволяющий формализовать средствами языка логику поведения и обработки данных",
+                incorrectAnswers: [
+                    "это просто блок кода для повторного использования",
+                    "это переменная, содержащая код",
+                    "это метод объекта window"
+                ]
+            },
+            {
+                question: "8. Какие части включает в себя объявление функции?",
+                correctAnswer: "ключевое слово function; имя функции; список параметров, принимаемых функцией (список параметров заключается в скобки и перечисляется через запятую); инструкции, которые будут выполняться при вызове функции (тело функции, этот блок заключается в фигурные скобки)",
+                incorrectAnswers: [
+                    "только ключевое слово function и имя функции",
+                    "ключевое слово function, имя функции и тело функции",
+                    "имя функции, параметры и возвращаемое значение"
+                ]
+            }
+        ];
+
+        // Переменные состояния
+        let userAnswers = Array(testData.length).fill(null);
+        let answeredCount = 0;
+
+        // Инициализация теста
+        function initTest() {
+            const questionsContainer = document.getElementById('questionsContainer');
+            questionsContainer.innerHTML = '';
+            
+            // Скрываем сообщение о завершении и результаты
+            document.getElementById('completionMessage').classList.remove('show');
+            document.getElementById('results').classList.remove('show');
+            
+            testData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.style.animationDelay = `${index * 0.1}s`;
+                questionDiv.id = `question-${index}`;
+                
+                const questionTitle = document.createElement('h3');
+                questionTitle.textContent = item.question;
+                questionDiv.appendChild(questionTitle);
+                
+                const select = document.createElement('select');
+                select.className = 'answer-select';
+                select.dataset.questionIndex = index;
+                
+                // Добавляем опцию по умолчанию
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = '-- Выберите ответ --';
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                select.appendChild(defaultOption);
+                
+                // Создаем массив всех вариантов ответов
+                const allAnswers = [item.correctAnswer, ...item.incorrectAnswers];
+                
+                // Перемешиваем варианты ответов
+                shuffleArray(allAnswers);
+                
+                // Добавляем варианты ответов в select
+                allAnswers.forEach(answer => {
+                    const option = document.createElement('option');
+                    option.value = answer;
+                    option.textContent = answer;
+                    select.appendChild(option);
+                });
+                
+                // Обработчик изменения выбора
+                select.addEventListener('change', handleAnswerSelect);
+                
+                questionDiv.appendChild(select);
+                questionsContainer.appendChild(questionDiv);
+            });
+            
+            updateProgress();
+        }
+
+        // Обработчик выбора ответа
+        function handleAnswerSelect(event) {
+            const select = event.target;
+            const questionIndex = parseInt(select.dataset.questionIndex);
+            const selectedAnswer = select.value;
+            
+            userAnswers[questionIndex] = selectedAnswer;
+            
+            // Проверяем правильность ответа
+            const isCorrect = selectedAnswer === testData[questionIndex].correctAnswer;
+            
+            // Получаем элемент вопроса
+            const questionDiv = select.parentElement;
+            
+            // Удаляем предыдущие классы
+            questionDiv.classList.remove('correct', 'incorrect');
+            
+            // Добавляем соответствующий класс
+            if (isCorrect) {
+                questionDiv.classList.add('correct');
+            } else {
+                questionDiv.classList.add('incorrect');
+            }
+            
+            // Обновляем счетчик отвеченных вопросов
+            answeredCount = userAnswers.filter(answer => answer !== null).length;
+            updateProgress();
+            
+            // Скрываем вопрос через 1.5 секунды (после анимации)
+            setTimeout(() => {
+                questionDiv.classList.add('hiding');
+                
+                // Удаляем элемент из DOM после завершения анимации
+                setTimeout(() => {
+                    questionDiv.style.display = 'none';
+                    
+                    // Проверяем, все ли вопросы отвечены
+                    if (answeredCount === testData.length) {
+                        document.getElementById('completionMessage').classList.add('show');
+                        setTimeout(showResults, 1000);
+                    }
+                }, 500);
+            }, 1500);
+        }
+
+        // Обновление прогресса
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const progress = (answeredCount / testData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Показать результаты
+        function showResults() {
+            // Подсчет правильных ответов
+            let correctCount = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === testData[index].correctAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            // Обновление результатов
+            const scoreElement = document.getElementById('score');
+            scoreElement.textContent = `${correctCount}/${testData.length}`;
+            
+            const resultMessage = document.getElementById('resultMessage');
+            if (correctCount === testData.length) {
+                resultMessage.textContent = "Поздравляем! Вы отлично знаете JavaScript!";
+            } else if (correctCount >= testData.length / 2) {
+                resultMessage.textContent = "Хороший результат! Есть что повторить.";
+            } else {
+                resultMessage.textContent = "Вам стоит уделить больше времени изучению JavaScript.";
+            }
+            
+            // Показать блок результатов
+            const resultsElement = document.getElementById('results');
+            resultsElement.classList.add('show');
+            
+            // Прокрутка к результатам
+            resultsElement.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Перемешивание массива (алгоритм Фишера-Йетса)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Перезапуск теста
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            userAnswers = Array(testData.length).fill(null);
+            answeredCount = 0;
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('completionMessage').classList.remove('show');
+            initTest();
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', initTest);
+    </script>
+</body>
+</html>
